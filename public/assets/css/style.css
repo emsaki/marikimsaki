@@ -22,6 +22,29 @@ html {
     scroll-behavior: smooth;
 }
 
+@keyframes backgroundSlider {
+    0%,
+    30% {
+        background-image:
+            linear-gradient(90deg, rgba(248, 251, 251, 0.64) 0%, rgba(248, 251, 251, 0.34) 45%, rgba(248, 251, 251, 0.08) 100%),
+            url("../images/kili.jpeg");
+    }
+
+    33%,
+    63% {
+        background-image:
+            linear-gradient(90deg, rgba(248, 251, 251, 0.64) 0%, rgba(248, 251, 251, 0.34) 45%, rgba(248, 251, 251, 0.08) 100%),
+            url("../images/kilim.jpeg");
+    }
+
+    66%,
+    100% {
+        background-image:
+            linear-gradient(90deg, rgba(248, 251, 251, 0.64) 0%, rgba(248, 251, 251, 0.34) 45%, rgba(248, 251, 251, 0.08) 100%),
+            url("../images/kilma.jpeg");
+    }
+}
+
 body {
     margin: 0;
     color: var(--ink);
@@ -139,15 +162,40 @@ textarea:focus-visible {
 }
 
 .section-inner {
-    max-width: 1160px;
+    max-width: 1280px;
     margin: 0 auto;
 }
 
 .hero {
-    padding-top: 92px;
+    position: relative;
+    min-height: 600px;
+    padding-top: 100px;
+    padding-bottom: 100px;
+    overflow: hidden;
+    background: #f8fbfb;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    max-width: 1280px;
+    margin: 0 auto;
     background:
-        linear-gradient(90deg, rgba(248, 251, 251, 0.9) 0%, rgba(248, 251, 251, 0.68) 48%, rgba(248, 251, 251, 0.28) 100%),
-        url("../images/kilimanjaro2.jpg") center 38% / cover no-repeat;
+        linear-gradient(90deg, rgba(248, 251, 251, 0.64) 0%, rgba(248, 251, 251, 0.34) 45%, rgba(248, 251, 251, 0.08) 100%),
+        url("../images/kili.jpeg") center 42% / cover no-repeat;
+    animation: backgroundSlider 18s infinite;
+    background-position: center 42%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    z-index: 0;
+}
+
+.hero > .section-inner {
+    position: relative;
+    z-index: 1;
+    padding-left: 8px;
+    padding-right: 8px;
 }
 
 .hero-grid,
@@ -155,8 +203,8 @@ textarea:focus-visible {
 .contact-grid,
 .about-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.04fr) minmax(330px, 0.96fr);
-    gap: 52px;
+    grid-template-columns: minmax(0, 0.92fr) minmax(380px, 0.72fr);
+    gap: 76px;
     align-items: center;
 }
 
@@ -444,14 +492,16 @@ h1 {
 
 .page-hero {
     background:
-        linear-gradient(135deg, rgba(234, 242, 241, 0.86), rgba(245, 248, 248, 0.58) 52%),
-        url("../images/kilimanjaro2.jpg") center 38% / cover no-repeat;
+        linear-gradient(135deg, var(--soft-2), transparent 52%),
+        var(--soft);
 }
 
 .page-hero .section-inner {
     max-width: 900px;
     margin-left: auto;
     margin-right: auto;
+    padding-left: 24px;
+    padding-right: 24px;
     text-align: center;
 }
 
